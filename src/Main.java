@@ -14,6 +14,7 @@ public class Main {
                     System.out.print("---New Subscription Selected");
                     Registration registration = new Registration();
                     User newUser =registration.createUser();
+                    System.out.println(newUser);
                     break;
                 case 2:
                     System.out.print("Option 2 works");
