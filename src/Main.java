@@ -1,0 +1,32 @@
+import java.util.Scanner;
+
+public class Main {
+    static Scanner input = new Scanner(System.in);
+    public static void main(String[] args){
+
+        while (true){
+            System.out.println("Enter option:\n1. New Subscription \n2. Edit Notification preference\n3. Edit frequency\n4. Delete Subscription\n5. Exit\nEnter option (1/2/3/4): ");
+            int option = input.nextInt();
+            input.nextLine();
+
+            switch(option){
+                case 1:
+                    System.out.print("Option 1 works");
+                    break;
+                case 2:
+                    System.out.print("Option 2 works");
+                    break;
+                case 3:
+                    System.out.print("Option 3 works");
+                    break;
+                case 4:
+                    System.out.print("Option 4 works");
+                case 5:
+                    System.out.print("Option 5 works");
+                    return;
+                default:
+                    System.out.print("Invalid input");
+            }
+        }
+    }
+}
