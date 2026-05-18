@@ -11,7 +11,9 @@ public class Main {
 
             switch(option){
                 case 1:
-                    System.out.print("Option 1 works");
+                    System.out.print("---New Subscription Selected");
+                    Registration registration = new Registration();
+                    User newUser =registration.createUser();
                     break;
                 case 2:
                     System.out.print("Option 2 works");

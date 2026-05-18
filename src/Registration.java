@@ -1,7 +1,6 @@
 import java.util.Scanner;
 
 
-
 //The task of this class is to take in the needed user input and the creates a User object out of it
 public class Registration {
     static Scanner input = new Scanner(System.in);
@@ -10,7 +9,7 @@ public class Registration {
         int subtype;
         System.out.println("---Creating New Subscription---");
         while (true) {
-            System.out.println("Enter subscription type\n1. Phone\n2. Mail\n3. Both");
+            System.out.println("Enter subscription type\n1. Mail\n2. Phone\n3. Both\nEnter: ");
             subtype = input.nextInt();
             input.nextLine();
             if (subtype == 1 || subtype == 2 || subtype == 3) {
@@ -22,31 +21,32 @@ public class Registration {
 
     }
 
-    public User userinput(int subtype){
+    public User createUser(){
+        int subtype = subscriptiontype();
         String mail = "NA";
         String phone = "NA";
         String url, password;
         System.out.println("---Enter your information---");
         switch(subtype){
             case 1:
-                System.out.println("Enter Mail");
+                System.out.println("Enter Mail: ");
                 mail = input.nextLine();
                 break;
             case 2:
-                System.out.println("Enter Phone");
+                System.out.println("Enter Phone: ");
                 phone = input.nextLine();
                 break;
 
             default:
-                System.out.println("Enter Mail");
+                System.out.println("Enter Mail: ");
                 mail = input.nextLine();
-                System.out.println("Enter Phone");
+                System.out.println("Enter Phone: ");
                 phone = input.nextLine();
                 break;
         }
-        System.out.println("Enter Url:");
+        System.out.println("Enter Url: ");
         url = input.nextLine();
-        System.out.println("Enter password");
+        System.out.println("Enter password: ");
         password = input.nextLine();
         return new User(mail, phone, url, password);
     }
