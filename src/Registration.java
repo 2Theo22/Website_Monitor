@@ -25,7 +25,7 @@ public class Registration {
         int subtype = subscriptiontype();
         String mail = "NA";
         String phone = "NA";
-        String url, password;
+        String url, frequency;
         System.out.println("---Enter your information---");
         switch(subtype){
             case 1:
@@ -46,9 +46,9 @@ public class Registration {
         }
         System.out.println("Enter Url: ");
         url = input.nextLine();
-        System.out.println("Enter password: ");
-        password = input.nextLine();
-        return new User(mail, phone, url, password);
+        System.out.println("Enter frequency (seconds): ");
+        frequency= input.nextLine();
+        return new User(mail, phone, url, frequency);
     }
 }
 
