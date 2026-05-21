@@ -1,43 +1,34 @@
 import java.util.Scanner;
-import java.util.ArrayList;
 
 public class Main {
-    static Scanner input = new Scanner(System.in);
-
     public static void main(String[] args){
-        ArrayList<User> userList =  new ArrayList<User>();
-        while (true){
-            System.out.println("Enter option:\n1. New Subscription \n2. Edit Notification preference\n3. Edit frequency\n4. Delete Subscription\n5. Exit\nEnter option (1/2/3/4): ");
-            int option = input.nextInt();
+        Scanner input = new Scanner(System.in);
+        //creating 3 test objects, for testing the other classes
+        User user1 = new User("NA", "fakemail.com", "google.com", 60);
+        User user2 = new User("110", "NA", "google.com", 120);
+        User user3 = new User("110", "fakemail.com", "google.com", 360);
+
+        //interface that will take in the input of the user
+        while(true){
+            System.out.println("--- Main Menu ---\n1. Change Notification Preference\n2. Change Notification Frequency\n3. Delete Subsciption\n4. Exit\nEnter: ");
+            int choice = input.nextInt();
             input.nextLine();
 
-            switch(option){
+            switch(choice){
                 case 1:
-                    System.out.print("---New Subscription Selected");
-                    Registration registration = new Registration();
-                    User newUser = registration.createUser();
-                    userList.add(newUser);
+                    settings.notificationpreference();
                     break;
-                case 2:
-                    String currentuser = userList.get(0);
-                    String currentphone = currentuser.getPhone();
-                    System.out.print("Option 2 works");
-                    break;
-                case 3:
-                    System.out.print("Option 3 works");
-                    break;
+
                 case 4:
-                    System.out.print("Option 4 works");
-                case 5:
-                    System.out.print("Closing program....");
                     return;
                 default:
-                    System.out.print("Invalid input");
+                    System.out.println("Invalid input");
             }
+
         }
     }
 }
 
-
-//sources used
+//Reference Sources
+// https://www.w3schools.com/java/java_user_input.asp
 // https://www.w3schools.com/java/java_arraylist.asp
