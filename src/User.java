@@ -1,5 +1,3 @@
-//The User class handles the User settings
-
 public class User {
     private String phone, mail, url;
     private int frequency;
@@ -45,7 +43,3 @@ public class User {
 // Sources used for creating this class
 // https://www.youtube.com/watch?v=ZD7CB6wKg8A
 // https://www.youtube.com/watch?v=OjrR_C_UPjc
-
-
-// Sources used as help for this class
-// https://www.youtube.com/watch?v=pgBk8HC7jbU

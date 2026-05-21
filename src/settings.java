@@ -1,6 +1,5 @@
 import java.util.Scanner;
 
-//This class will handle changes to the user via calling setter methods
 public class settings {
     static Scanner input = new Scanner(System.in);
 

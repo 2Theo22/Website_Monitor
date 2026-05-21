@@ -41,4 +41,3 @@ public class Main {
 
 //Reference Sources
 // https://www.w3schools.com/java/java_user_input.asp
-// https://www.w3schools.com/java/java_arraylist.asp
