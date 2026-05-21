@@ -1,47 +1,51 @@
 //The User class handles the User settings
 
-import java.util.Scanner;
-
 public class User {
-    static Scanner input = new Scanner(System.in);
-    private String mail;
-    private String phone;
-    private String frequency;
-    private String url;
+    private String phone, mail, url;
+    private int frequency;
 
-    public User(String mail, String phone, String url, String frequency) {
-        this.mail = mail;
+    //Contructor
+    User(String phone, String mail, String url, int frequency){
         this.phone = phone;
-        this.frequency = frequency;
+        this.mail = mail;
         this.url = url;
+        this.frequency = frequency;
     }
 
+    //getter -> to read
+    String getPhone(){
+        return this.phone;
+    }
+    String getMail(){
+        return this.mail;
+    }
+    String geturl(){
+        return this.url;
+    }
+    String getfrequency(){
+        return this.frequency + "s";
+    }
 
+    //setters -> to write
+    void setPhone(String phone){
+        this.phone = phone;
+    }
 
-    public void editNotificationPreference(String mail, String phone){
-        System.out.println("---Changing Notification Preference---");
+    void setMail(String mail){
+        this.mail = mail;
+    }
 
-        System.out.println("Select notification preference\n1. Mail\n2. Phone \n3. Both\nEnter: ");
-        int choice = input.nextInt();
-        input.nextLine();
-        phone = "NA";
-        mail = "NA";
-        switch(choice){
-            case 1:
-                System.out.println("Enter Mail: ");
-                mail = input.nextLine();
-            case 2:
-                System.out.println("Enter phone: ");
-                phone = input.nextLine();
-            case 3:
-                System.out.println("Enter Mail: ");
-                mail = input.nextLine();
-                System.out.println("Enter phone: ");
-                phone = input.nextLine();
-
-
-        }
+    void setFrequency(int frequency){
+        this.frequency = frequency;
     }
 
 }
 
+
+// Sources used for creating this class
+// https://www.youtube.com/watch?v=ZD7CB6wKg8A
+// https://www.youtube.com/watch?v=OjrR_C_UPjc
+
+
+// Sources used as help for this class
+// https://www.youtube.com/watch?v=pgBk8HC7jbU
