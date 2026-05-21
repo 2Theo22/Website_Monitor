@@ -15,11 +15,12 @@ public class Main {
                 case 1:
                     System.out.print("---New Subscription Selected");
                     Registration registration = new Registration();
-                    User newUser =registration.createUser();
-                    System.out.println(newUser);
+                    User newUser = registration.createUser();
                     userList.add(newUser);
                     break;
                 case 2:
+                    String currentuser = userList.get(0);
+                    String currentphone = currentuser.getPhone();
                     System.out.print("Option 2 works");
                     break;
                 case 3:
@@ -28,7 +29,7 @@ public class Main {
                 case 4:
                     System.out.print("Option 4 works");
                 case 5:
-                    System.out.print("Option 5 works");
+                    System.out.print("Closing program....");
                     return;
                 default:
                     System.out.print("Invalid input");
