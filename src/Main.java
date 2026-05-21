@@ -1,9 +1,11 @@
 import java.util.Scanner;
+import java.util.ArrayList;
 
 public class Main {
     static Scanner input = new Scanner(System.in);
-    public static void main(String[] args){
 
+    public static void main(String[] args){
+        ArrayList<User> userList =  new ArrayList<User>();
         while (true){
             System.out.println("Enter option:\n1. New Subscription \n2. Edit Notification preference\n3. Edit frequency\n4. Delete Subscription\n5. Exit\nEnter option (1/2/3/4): ");
             int option = input.nextInt();
@@ -15,6 +17,7 @@ public class Main {
                     Registration registration = new Registration();
                     User newUser =registration.createUser();
                     System.out.println(newUser);
+                    userList.add(newUser);
                     break;
                 case 2:
                     System.out.print("Option 2 works");
@@ -33,3 +36,7 @@ public class Main {
         }
     }
 }
+
+
+//sources used
+// https://www.w3schools.com/java/java_arraylist.asp
