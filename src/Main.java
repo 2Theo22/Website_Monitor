@@ -2,6 +2,8 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args){
+        String phone, mail;
+        int frequency;
         Scanner input = new Scanner(System.in);
         //creating 3 test objects, for testing the other classes
         User user1 = new User("NA", "fakemail.com", "google.com", 60);
@@ -10,13 +12,21 @@ public class Main {
 
         //interface that will take in the input of the user
         while(true){
-            System.out.println("--- Main Menu ---\n1. Change Notification Preference\n2. Change Notification Frequency\n3. Delete Subsciption\n4. Exit\nEnter: ");
+            System.out.println("\n--- Main Menu ---\n1.Change Notification Preference\n2.Change Notification Frequency\n3.Cancel Subsciption\n4.Exit\nEnter: ");
             int choice = input.nextInt();
             input.nextLine();
 
             switch(choice){
                 case 1:
-                    settings.notificationpreference();
+                    settings.notificationpreference(user1);
+                    break;
+
+                case 2:
+                    settings.frequencypreference(user1);
+                    break;
+
+                case 3:
+                    settings.deletesubscription(user1);
                     break;
 
                 case 4:
