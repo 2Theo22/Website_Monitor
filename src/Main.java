@@ -15,11 +15,23 @@ public class Main {
         allusers.add(user2);
         allusers.add(user3);
         System.out.println(allusers);
-        //interface that will take in the input of the user
+        User currentuser = allusers.get(0); //default set to user1, cause else java complains
+        //interface that will take in the user input
         while(true){
             System.out.println("\n--- Main Menu ---\n1.Add new subscription\n2.Change Notification Preference\n3.Change Notification Frequency\n4.Cancel Subsciption\n5.Exit\nEnter: ");
             int choice = input.nextInt();
             input.nextLine();
+
+            if(choice > 1 && choice <= 4){
+                System.out.println("---Select Subscription---");
+                for(int i = 0; i < allusers.size(); i++){
+                    System.out.println(i + ":" + allusers.get(i));
+                }
+                System.out.println("Select user (0 - " + allusers.size() + "):");
+                int selectuser = input.nextInt();
+                input.nextLine();
+                currentuser = allusers.get(selectuser);
+            }
 
             switch(choice){
                 case 1:
@@ -27,15 +39,15 @@ public class Main {
                     allusers.add(newuser);
 
                 case 2:
-                    settings.notificationpreference(user1);
+                    settings.notificationpreference(currentuser);
                     break;
 
                 case 3:
-                    settings.frequencypreference(user1);
+                    settings.frequencypreference(currentuser);
                     break;
 
                 case 4:
-                    settings.deletesubscription(user1);
+                    settings.deletesubscription(currentuser);
                     break;
 
                 case 5:
