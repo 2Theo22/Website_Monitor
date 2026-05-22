@@ -1,13 +1,14 @@
 public class User {
     private String phone, mail, url;
-    private int frequency;
+    private int frequency, id;
 
     //Contructor
-    User(String phone, String mail, String url, int frequency){
+    User(String phone, String mail, String url, int frequency, int id){
         this.phone = phone;
         this.mail = mail;
         this.url = url;
         this.frequency = frequency;
+        this.id = id;
     }
 
     //getter -> to read
@@ -23,6 +24,7 @@ public class User {
     String getfrequency(){
         return this.frequency + "s";
     }
+    int getId(){return this.id;}
 
     //setters -> to write
     void setPhone(String phone){
@@ -37,6 +39,7 @@ public class User {
         this.frequency = frequency;
     }
 
+    void setId(int id){this.id = id;}
 }
 
 
