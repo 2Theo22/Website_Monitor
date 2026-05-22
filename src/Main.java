@@ -30,7 +30,15 @@ public class Main {
                 System.out.println("Select user (0 - " + allusers.size() + "):");
                 int selectuser = input.nextInt();
                 input.nextLine();
-                currentuser = allusers.get(selectuser);
+                if(selectuser <= allusers.size() && selectuser >= 0) {
+                    currentuser = allusers.get(selectuser);
+                }
+                else{
+                    System.out.println("Error: Invalid input");
+                }
+            }
+            else if (choice > 5 || choice < 1) {
+                System.out.println("Error: Invalid input");
             }
 
             switch(choice){
