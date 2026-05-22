@@ -4,11 +4,11 @@ public class settings {
     static Scanner input = new Scanner(System.in);
 
     //this function will change the notificationpreference and add the new reference
-    static void notificationpreference(User user1){
+    static void notificationpreference(User user){
         String mail = "NA";
         String phone = "NA";
-        System.out.println("Phone is currently set to: " +user1.getPhone());
-        System.out.println("Mail is currently set to: " +user1.getMail());
+        System.out.println("Phone is currently set to: " +user.getPhone());
+        System.out.println("Mail is currently set to: " +user.getMail());
         System.out.println("---Change Notification Preference---");
         System.out.println("Notification Options\n1.Phone\n2.Mail\n3.Both\nEnter option:");
         int selection = input.nextInt();
@@ -31,24 +31,24 @@ public class settings {
             default:
                 System.out.println("Error: Invalid input");
         }
-        user1.setPhone(phone);
-        user1.setMail(mail);
-        System.out.println("Phone changed to: "+ user1.getPhone() + "\n");
-        System.out.println("Mail changed to: " + user1.getMail()+ "\n");
+        user.setPhone(phone);
+        user.setMail(mail);
+        System.out.println("Phone changed to: "+ user.getPhone() + "\n");
+        System.out.println("Mail changed to: " + user.getMail()+ "\n");
     }
 
-    static void frequencypreference(User user1){
+    static void frequencypreference(User user){
         int frequency;
-        System.out.println("Notification frequency is currently set to: " +user1.getfrequency());
+        System.out.println("Notification frequency is currently set to: " +user.getfrequency());
         System.out.println("Enter new frequency (in seconds): ");
         frequency = input.nextInt();
         input.nextLine();
-        user1.setFrequency(frequency);
-        System.out.println("New frequency set to: " + user1.getfrequency());
+        user.setFrequency(frequency);
+        System.out.println("New frequency set to: " + user.getfrequency());
     }
 
-    static void deletesubscription(User user1){
-        user1 = null;
+    static void deletesubscription(User user){
+        user = null;
         System.out.println("Subscription cancelled");
     }
 }
