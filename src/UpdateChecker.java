@@ -8,8 +8,8 @@ public class UpdateChecker {
         for(User user: allusers) {
             url = user.geturl();
             frequency = user.getfrequency();
-            newstamp = "923";
-            oldstamp = "921";
+            newstamp = "923"; //mock value
+            oldstamp = "921"; //mock value
             checkforupdate(oldstamp, newstamp, url, user);
         }
     }
