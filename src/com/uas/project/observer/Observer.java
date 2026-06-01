@@ -1,5 +1,6 @@
 package com.uas.project.observer;
+import com.uas.project.user.User;
 
-public class Observer {
-
+public interface Observer {
+    void update(String url, User user);
 }
