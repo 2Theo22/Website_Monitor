@@ -1,5 +1,8 @@
 //this class will generate a notification message and then call the class that will send the notification
 
+package com.uas.project.notification;
+import com.uas.project.user.User;
+
 public class Notification {
    static void notificationgeneration(User user1, String url){
        String notification, phone, mail;

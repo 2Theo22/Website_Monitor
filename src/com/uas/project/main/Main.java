@@ -1,3 +1,9 @@
+package com.uas.project.main;
+
+import com.uas.project.user.Registration;
+import com.uas.project.user.User;
+import com.uas.project.user.settings;
+
 import java.util.Scanner;
 import java.util.ArrayList;
 

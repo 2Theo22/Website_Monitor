@@ -1,6 +1,8 @@
+package com.uas.project.updates;
+
+import com.uas.project.user.User;
+
 import java.util.ArrayList;
-import java.util.Timer;
-import java.util.TimerTask;
 
 public class UpdateChecker {
     static void getstamp(ArrayList<User> allusers){

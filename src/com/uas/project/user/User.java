@@ -1,3 +1,5 @@
+package com.uas.project.user;
+
 public class User {
     private String phone, mail, url;
     private int frequency, id;

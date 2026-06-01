@@ -1,4 +1,7 @@
+package com.uas.project.user;
+
 import java.util.Scanner;
+
 
 public class settings {
     static Scanner input = new Scanner(System.in);
