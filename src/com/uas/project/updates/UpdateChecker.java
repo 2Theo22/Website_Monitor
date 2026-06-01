@@ -1,5 +1,6 @@
 package com.uas.project.updates;
 
+import com.uas.project.notification.Notification;
 import com.uas.project.user.User;
 
 import java.util.ArrayList;

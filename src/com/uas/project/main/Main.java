@@ -2,7 +2,7 @@ package com.uas.project.main;
 
 import com.uas.project.user.Registration;
 import com.uas.project.user.User;
-import com.uas.project.user.settings;
+import com.uas.project.user.Settings;
 
 import java.util.Scanner;
 import java.util.ArrayList;
@@ -51,17 +51,17 @@ public class Main {
                 case 1:
                     User newuser = Registration.createUser(allusers);
                     allusers.add(newuser);
-
+                    break;
                 case 2:
-                    settings.notificationpreference(currentuser);
+                    Settings.notificationpreference(currentuser);
                     break;
 
                 case 3:
-                    settings.frequencypreference(currentuser);
+                    Settings.frequencypreference(currentuser);
                     break;
 
                 case 4:
-                    settings.deletesubscription(currentuser);
+                    Settings.deletesubscription(currentuser);
                     break;
 
                 case 5:

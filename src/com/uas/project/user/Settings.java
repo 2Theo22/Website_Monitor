@@ -3,11 +3,11 @@ package com.uas.project.user;
 import java.util.Scanner;
 
 
-public class settings {
+public class Settings {
     static Scanner input = new Scanner(System.in);
 
     //this function will change the notificationpreference and add the new reference
-    static void notificationpreference(User user){
+    public static void notificationpreference(User user){
         String mail = "NA";
         String phone = "NA";
         System.out.println("Phone is currently set to: " +user.getPhone());
@@ -40,7 +40,7 @@ public class settings {
         System.out.println("Mail changed to: " + user.getMail()+ "\n");
     }
 
-    static void frequencypreference(User user){
+    public static void frequencypreference(User user){
         int frequency;
         System.out.println("Notification frequency is currently set to: " +user.getfrequency());
         System.out.println("Enter new frequency (in seconds): ");
@@ -50,7 +50,7 @@ public class settings {
         System.out.println("New frequency set to: " + user.getfrequency());
     }
 
-    static void deletesubscription(User user){
+    public static void deletesubscription(User user){
         user = null;
         System.out.println("Subscription cancelled");
     }
