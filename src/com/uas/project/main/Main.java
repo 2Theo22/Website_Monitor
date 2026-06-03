@@ -1,5 +1,7 @@
 package com.uas.project.main;
 
+import com.uas.project.notification.Notification;
+import com.uas.project.updates.UpdateChecker;
 import com.uas.project.user.Registration;
 import com.uas.project.user.User;
 import com.uas.project.user.Settings;
@@ -21,6 +23,7 @@ public class Main {
         allusers.add(user2);
         allusers.add(user3);
         System.out.println(allusers);
+        UpdateChecker.addobservation(new Notification());
         User currentuser = allusers.get(0); //default set to user1, cause else java complains
         //interface that will take in the user input
         while(true){
