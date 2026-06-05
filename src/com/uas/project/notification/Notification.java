@@ -1,3 +1,6 @@
+//Von: Theodor Adam
+//SWE-D SS2026 Sheet 4 & 5
+
 //this class will generate a notification message and then call the class that will send the notification
 
 package com.uas.project.notification;

@@ -1,3 +1,5 @@
+//Von: Theodor Adam
+//SWE-D SS2026 Sheet 4 & 5
 package com.uas.project.main;
 
 import com.uas.project.notification.Notification;
