@@ -10,17 +10,19 @@ import com.uas.project.user.User;
 import java.util.ArrayList;
 import java.util.List;
 
-public class UpdateChecker implements ComparisonStrategy {
+public class UpdateChecker {
     private static List<Observer> observers = new ArrayList<>();
+    private static ComparisonStragegy strategy;
     @Override
-    public static void getstamp(ArrayList<User> allusers){
-        String url, oldstamp, newstamp, frequency;
-        for(User user: allusers) {
-            url = user.geturl();
-            frequency = user.getfrequency();
-            newStamp = "923"; //mock value
-            oldStamp = "921"; //mock value
-            checkforupdate(oldStamp, newStamp, url, user);
+    public static void getstamp(ArrayList<User> allusers) {
+        for (User user : allusers) {
+            url = user.getUrl();
+            String lastValue = strategy.getLastValue(url);
+            boolean hasUpdate = strategy.checkForUpdate(url, lastValue);
+
+            if(hasUpdate){
+                observerNotification(url, user);
+            }
         }
     }
 
@@ -33,12 +35,4 @@ public class UpdateChecker implements ComparisonStrategy {
             o.update(url, user);
         }
     }
-
-    //this in new class
-     public static void checkForUpdate(String oldStamp, String newStamp, String url, User user){
-         if(!newStamp.equals(oldStamp)){
-             oldStamp = newStamp;
-             observerNotification(url, user);
-         }
-     }
 }
