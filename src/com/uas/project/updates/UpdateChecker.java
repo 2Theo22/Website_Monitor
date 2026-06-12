@@ -17,9 +17,9 @@ public class UpdateChecker {
         for(User user: allusers) {
             url = user.geturl();
             frequency = user.getfrequency();
-            newstamp = "923"; //mock value
-            oldstamp = "921"; //mock value
-            checkforupdate(oldstamp, newstamp, url, user);
+            newStamp = "923"; //mock value
+            oldStamp = "921"; //mock value
+            checkforupdate(oldStamp, newStamp, url, user);
         }
     }
 
@@ -27,15 +27,17 @@ public class UpdateChecker {
         observers.add(o);
     }
 
-    public static void observernotification(String url, User user){
+    public static void observerNotification(String url, User user){
         for(Observer o : observers) {
             o.update(url, user);
         }
     }
-     public static void checkforupdate(String oldstamp, String newstamp, String url, User user){
-         if(!newstamp.equals(oldstamp)){
-             oldstamp = newstamp;
-             observernotification(url, user);
+
+    //this in new class
+     public static void checkForUpdate(String oldStamp, String newStamp, String url, User user){
+         if(!newStamp.equals(oldStamp)){
+             oldStamp = newStamp;
+             observerNotification(url, user);
          }
      }
 }
