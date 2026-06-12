@@ -10,8 +10,9 @@ import com.uas.project.user.User;
 import java.util.ArrayList;
 import java.util.List;
 
-public class UpdateChecker {
+public class UpdateChecker implements ComparisonStrategy {
     private static List<Observer> observers = new ArrayList<>();
+    @Override
     public static void getstamp(ArrayList<User> allusers){
         String url, oldstamp, newstamp, frequency;
         for(User user: allusers) {
