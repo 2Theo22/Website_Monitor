@@ -11,12 +11,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class UpdateChecker {
-    private static List<Observer> observers = new ArrayList<>();
-    private static ComparisonStragegy strategy;
-    @Override
-    public static void getstamp(ArrayList<User> allusers) {
+    private  List<Observer> observers = new ArrayList<>();
+    private ComparisonStrategy strategy;
+
+    public  void getstamp(ArrayList<User> allusers) {
         for (User user : allusers) {
-            url = user.getUrl();
+            String url = user.getUrl();
             String lastValue = strategy.getLastValue(url);
             boolean hasUpdate = strategy.checkForUpdate(url, lastValue);
 
@@ -25,12 +25,14 @@ public class UpdateChecker {
             }
         }
     }
-
-    public static void addobservation(Observer o) {
+    public void setStrategy(ComparisonStrategy strategy){
+        this.strategy = strategy;
+    }
+    public void addobservation(Observer o) {
         observers.add(o);
     }
 
-    public static void observerNotification(String url, User user){
+    public void observerNotification(String url, User user){
         for(Observer o : observers) {
             o.update(url, user);
         }
