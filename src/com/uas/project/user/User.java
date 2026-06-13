@@ -23,10 +23,10 @@ public class User {
     public String getMail(){
         return this.mail;
     }
-    public String geturl(){
+    public String getUrl(){
         return this.url;
     }
-    public String getfrequency(){
+    public String getFrequency(){
         return this.frequency + "s";
     }
     public int getId(){return this.id;}

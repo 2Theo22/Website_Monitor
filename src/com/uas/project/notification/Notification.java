@@ -8,7 +8,7 @@ import com.uas.project.observer.Observer;
 import com.uas.project.user.User;
 
 public class Notification implements Observer {
-
+    @Override
     public void update(String url, User user){
         String notification, phone, mail;
         phone = user.getPhone();
