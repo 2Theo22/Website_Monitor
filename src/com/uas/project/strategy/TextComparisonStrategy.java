@@ -1,6 +1,6 @@
 package com.uas.project.strategy;
 
 
-class TextComparisonStrategy implements ComparisonStrategy{
+public class TextComparisonStrategy implements ComparisonStrategy{
 
 }

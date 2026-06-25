@@ -1,7 +1,8 @@
 package com.uas.project.strategy;
 
 
-class HTMLContentStrategy implements ComparisonStrategy{
+public class HTMLContentStrategy implements ComparisonStrategy{
+    private Map<String, String> lastValues = new HashMap<>();
     public String getLastValue(String url){
         return lastValues.getOrDefault(url, "<html>old</html>");
     }
