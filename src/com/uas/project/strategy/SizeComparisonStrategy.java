@@ -11,10 +11,10 @@ public class SizeComparisonStrategy implements ComparisonStrategy{
 
     @Override
     public boolean checkForUpdate(String url, String lastValue){
-        Sting newValue = "2222"; //Mock value
+        String newValue = "2222"; //Mock value
         boolean hasUpdate = !newValue.equals(lastValue);
         if (hasUpdate) {
-            lastValues.put(url, newValue);
+            lastValue.put(url, newValue);
         }
         return hasUpdate;
     }

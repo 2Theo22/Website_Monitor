@@ -4,6 +4,7 @@
 package com.uas.project.updates;
 
 import com.uas.project.notification.Notification;
+import com.uas.project.strategy.ComparisonStrategy;
 import com.uas.project.observer.Observer;
 import com.uas.project.user.User;
 

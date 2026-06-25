@@ -45,7 +45,7 @@ public class Settings {
 
     public static void frequencyPreference(User user){
         int frequency;
-        System.out.println("Notification frequency is currently set to: " +user.getfrequency());
+        System.out.println("Notification frequency is currently set to: " +user.getFrequency());
         System.out.println("Enter new frequency (in seconds): ");
         frequency = input.nextInt();
         input.nextLine();

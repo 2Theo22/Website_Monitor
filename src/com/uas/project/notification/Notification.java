@@ -13,7 +13,7 @@ public class Notification implements Observer {
         String notification, phone, mail;
         phone = user.getPhone();
         mail = user.getMail();
-        url = user.geturl();
+        url = user.getUrl();
         notification = "new update at: " + url;
         if(phone.equals("NA") && !mail.equals("NA")){
             MailNotificator.sendNotification(notification);
