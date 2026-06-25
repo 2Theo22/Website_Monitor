@@ -50,7 +50,7 @@ public class Settings {
         frequency = input.nextInt();
         input.nextLine();
         user.setFrequency(frequency);
-        System.out.println("New frequency set to: " + user.getfrequency());
+        System.out.println("New frequency set to: " + user.getFrequency());
     }
 
     public static void deleteSubscription(User user){
