@@ -6,7 +6,7 @@ public class SizeComparisonStrategy implements ComparisonStrategy{
     private Map<String, String> lastValues = new HashMap<>();
     @Override
     public String getLastValue(String url) {
-        return lastValue.getOrDefault(url, "1234"); //Mock value
+        return lastValues.getOrDefault(url, "1234"); //Mock value
     }
 
     @Override
@@ -14,7 +14,7 @@ public class SizeComparisonStrategy implements ComparisonStrategy{
         String newValue = "2222"; //Mock value
         boolean hasUpdate = !newValue.equals(lastValue);
         if (hasUpdate) {
-            lastValue.put(url, newValue);
+            lastValues.put(url, newValue);
         }
         return hasUpdate;
     }
