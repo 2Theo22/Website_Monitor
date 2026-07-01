@@ -1,4 +1,6 @@
-
+//Von: Theodor Adam
+//SWE-D SS2026 Sheet 9
+//Note: I had lots of issues so this file, so it was ran through AI to fix them.
 
 package test.java;
 
