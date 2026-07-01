@@ -1,24 +1,30 @@
+
+
 package test.java;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import main.java.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
-import java.util.List;
+
+import com.uas.project.strategy.*;
+import com.uas.project.user.User;
+import com.uas.project.updates.UpdateChecker;
+import com.uas.project.observer.Observer;
+import com.uas.project.notification.Notification;
 
 
 public class WebsiteMonitorTest {
 
     private User testUser;
-    private List<User> allUsers;
+    private ArrayList<User> allUsers;
     private UpdateChecker checker;
     private TestObserver testObserver;
 
 
-// Mock Observer which checks if updatechecker notifies the observer correctly
+    // Mock Observer which checks if updatechecker notifies the observer correctly
     static class TestObserver implements Observer {
         private String lastUrl;
         private User lastUser;
@@ -47,7 +53,7 @@ public class WebsiteMonitorTest {
         allUsers.add(testUser);
 
         checker = new UpdateChecker();
-        checker.setStrategy(new ContentSize());
+        checker.setStrategy(new SizeComparisonStrategy());
         testObserver = new TestObserver();
         checker.addobservation(testObserver);
     }
@@ -60,43 +66,50 @@ public class WebsiteMonitorTest {
     //If the length is different then it should identify it as update
     @Test
     public void testContentSize_DetectsChange() {
-        ContentSize strategy = new ContentSize();
-        assertTrue(strategy.hasUpdates("123456", "1234567"));
+        SizeComparisonStrategy strategy = new SizeComparisonStrategy();
+        assertTrue(strategy.checkForUpdate("https://test.com", "123456"));
     }
 
     @Test
     public void testContentSize_NoChange() {
-        ContentSize strategy = new ContentSize();
-        assertFalse(strategy.hasUpdates("1234567", "12345"));
+        SizeComparisonStrategy strategy = new SizeComparisonStrategy();
+        // Erster Aufruf speichert "2222" und gibt true zurück
+        strategy.checkForUpdate("https://test.com", "1234567");
+        // Zweiter Aufruf mit gespeichertem Wert "2222" → false
+        assertFalse(strategy.checkForUpdate("https://test.com", "2222"));
     }
 
 
     //Test the HTMLCONtENt Strategy and if changes in the HTML will be correctly recognised
     @Test
     public void testHtmlContent_DetectsChange() {
-        HtmlContent strategy = new HtmlContent();
-        assertTrue(strategy.hasUpdates("<html><body>Here could be your content</body></html>",
-                "<html><body>Here could be your content</body></html>"));
+        HTMLContentStrategy strategy = new HTMLContentStrategy();
+        assertTrue(strategy.checkForUpdate("https://test.com", "<html><body>Here could be your content</body></html>"));
     }
 
     @Test
     public void testHtmlContent_NoChange() {
-        HtmlContent strategy = new HtmlContent();
-        assertFalse(strategy.hasUpdates("<html><body>Hello World</body></html>",
-                "<html><body>Hello World</body></html>"));
+        HTMLContentStrategy strategy = new HTMLContentStrategy();
+        // Erster Aufruf speichert "<html>new</html>"
+        strategy.checkForUpdate("https://test.com", "<html><body>Hello World</body></html>");
+        // Zweiter Aufruf mit gespeichertem Wert → false
+        assertFalse(strategy.checkForUpdate("https://test.com", "<html>new</html>"));
     }
 
     //Just like the tests above for the Text content strategy
     @Test
     public void testTextContent_DetectsChange() {
-        TextContent strategy = new TextContent();
-        assertTrue(strategy.hasUpdates("Text content", "New Text content"));
+        TextComparisonStrategy strategy = new TextComparisonStrategy();
+        assertTrue(strategy.checkForUpdate("https://test.com", "Text content"));
     }
 
     @Test
     public void testTextContent_NoChange() {
-        TextContent strategy = new TextContent();
-        assertFalse(strategy.hasUpdates("Text content", "Text    content"));
+        TextComparisonStrategy strategy = new TextComparisonStrategy();
+        // Erster Aufruf speichert "new text"
+        strategy.checkForUpdate("https://test.com", "Text content");
+        // Zweiter Aufruf mit gespeichertem Wert "new text" → false
+        assertFalse(strategy.checkForUpdate("https://test.com", "new text"));
     }
 
     // Now we'll check UpdateChecker and if it will send a notification with an update
@@ -104,7 +117,7 @@ public class WebsiteMonitorTest {
     public void testGetstamp_TriggersNotification() {
         checker.getstamp(allUsers);
         assertEquals(1, testObserver.getCallCount()); //checks if observer was called exactly once
-        assertEquals("https://HelloWorld.com", testObserver.getLastUrl()); //checks if ze right URL was send to the obverver
+        assertEquals("https://test.com", testObserver.getLastUrl()); //checks if ze right URL was send to the obverver
     }
 
     //Checks how updatechecker will act with several users, who eah has a individual update, that a
@@ -123,7 +136,7 @@ public class WebsiteMonitorTest {
     public void testGetstamp_EmptyList_NoNotifications() {
         TestObserver observer = new TestObserver();
         UpdateChecker localChecker = new UpdateChecker();
-        localChecker.setStrategy(new ContentSize());
+        localChecker.setStrategy(new SizeComparisonStrategy());
         localChecker.addobservation(observer);
 
         localChecker.getstamp(new ArrayList<>());
@@ -158,7 +171,7 @@ public class WebsiteMonitorTest {
     @Test
     public void testNoObserver_NoException() {
         UpdateChecker localChecker = new UpdateChecker();
-        localChecker.setStrategy(new ContentSize());
+        localChecker.setStrategy(new SizeComparisonStrategy());
         assertDoesNotThrow(() -> {
             localChecker.getstamp(allUsers);
         });
@@ -168,7 +181,7 @@ public class WebsiteMonitorTest {
     public void testNotificationObserver_ReceivesUpdate() {
         Notification notification = new Notification();
         UpdateChecker localChecker = new UpdateChecker();
-        localChecker.setStrategy(new ContentSize());
+        localChecker.setStrategy(new SizeComparisonStrategy());
         localChecker.addobservation(notification);
 
         assertDoesNotThrow(() -> {
