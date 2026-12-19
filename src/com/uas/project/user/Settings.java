@@ -1,60 +1,45 @@
-//Von: Theodor Adam
-//SWE-D SS2026 Sheet 4 & 5
-
 package com.uas.project.user;
 
-import java.util.Scanner;
-
+import java.util.List;
 
 public class Settings {
-    static Scanner input = new Scanner(System.in);
-
-    //this function will change the notificationpreference and add the new reference
     public static void notificationPreference(User user){
         String mail = "NA";
         String phone = "NA";
         System.out.println("Phone is currently set to: " +user.getPhone());
         System.out.println("Mail is currently set to: " +user.getMail());
         System.out.println("---Change Notification Preference---");
-        System.out.println("Notification Options\n1.Phone\n2.Mail\n3.Both\nEnter option:");
-        int selection = input.nextInt();
-        input.nextLine();
+        System.out.println("Notification Options\n1.Phone\n2.Mail\n3.Both");
+        int selection = ConsoleInput.readInt("Enter option: ");
         switch(selection){
             case 1:
-                System.out.println("Enter Phone-Number: ");
-                phone = input.nextLine();
+                phone = ConsoleInput.readLine("Enter Phone-Number: ");
                 break;
             case 2:
-                System.out.println("Enter Mail: ");
-                mail = input.nextLine();
+                mail = ConsoleInput.readLine("Enter Mail: ");
                 break;
             case 3:
-                System.out.println("Enter Phone-Number: ");
-                phone = input.nextLine();
-                System.out.println("Enter Mail: ");
-                mail = input.nextLine();
+                phone = ConsoleInput.readLine("Enter Phone-Number: ");
+                mail = ConsoleInput.readLine("Enter Mail: ");
                 break;
             default:
                 System.out.println("Error: Invalid input");
+                return;
         }
         user.setPhone(phone);
         user.setMail(mail);
-        System.out.println("Phone changed to: "+ user.getPhone() + "\n");
-        System.out.println("Mail changed to: " + user.getMail()+ "\n");
+        System.out.println("Phone changed to: "+ user.getPhone());
+        System.out.println("Mail changed to: " + user.getMail());
     }
 
     public static void frequencyPreference(User user){
-        int frequency;
-        System.out.println("Notification frequency is currently set to: " +user.getfrequency());
-        System.out.println("Enter new frequency (in seconds): ");
-        frequency = input.nextInt();
-        input.nextLine();
+        System.out.println("Notification frequency is currently set to: " +user.getFrequency());
+        int frequency = ConsoleInput.readFrequency("Enter new frequency (in seconds, min 5): ");
         user.setFrequency(frequency);
-        System.out.println("New frequency set to: " + user.getfrequency());
+        System.out.println("New frequency set to: " + user.getFrequency());
     }
-
-    public static void deleteSubscription(User user){
-        user = null;
+    public static void deleteSubscription(List<User> allUsers, User user){
+        allUsers.remove(user);
         System.out.println("Subscription cancelled");
     }
 }

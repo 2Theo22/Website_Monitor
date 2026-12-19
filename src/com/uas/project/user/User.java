@@ -1,13 +1,11 @@
-//Von: Theodor Adam
-//SWE-D SS2026 Sheet 4 & 5
-
 package com.uas.project.user;
 
 public class User {
-    private String phone, mail, url;
-    private int frequency, id;
+    private volatile String phone, mail;
+    private final String url;
+    private volatile int frequency;
+    private int id;
 
-    //Contructor
     public User(String phone, String mail, String url, int frequency, int id){
         this.phone = phone;
         this.mail = mail;
@@ -16,7 +14,6 @@ public class User {
         this.id = id;
     }
 
-    //getter -> to read
     public String getPhone(){
         return this.phone;
     }
@@ -29,9 +26,11 @@ public class User {
     public String getFrequency(){
         return this.frequency + "s";
     }
+    public int getFrequencySeconds(){
+        return this.frequency;
+    }
     public int getId(){return this.id;}
 
-    //setters -> to write
     public void setPhone(String phone){
         this.phone = phone;
     }
@@ -45,9 +44,9 @@ public class User {
     }
 
     public void setId(int id){this.id = id;}
+
+    @Override
+    public String toString(){
+        return "User " + id + " [url=" + url + ", mail=" + mail + ", phone=" + phone + ", every " + frequency + "s]";
+    }
 }
-
-
-// Sources used for creating this class
-// https://www.youtube.com/watch?v=ZD7CB6wKg8A
-// https://www.youtube.com/watch?v=OjrR_C_UPjc

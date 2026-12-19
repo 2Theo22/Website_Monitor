@@ -1,22 +1,16 @@
 package com.uas.project.strategy;
-import java.util.HashMap;
-import java.util.Map;
 
-class SizeComparisonStrategy implements ComparisonStrategy{
-    private Map<String, String> lastValues = new HashMap<>();
+import java.io.IOException;
+
+public class SizeComparisonStrategy implements ComparisonStrategy {
     @Override
-    public String getLastValue(String url) {
-        return getLastValue.getOrDefault(url, "1234"); //Mock value
+    public String getName() {
+        return "Size";
     }
 
     @Override
-    public boolean checkForUpdate(String url, String lastValue){
-        Sting newValue = "2222"; //Mock value
-        boolean hasUpdate = !newValue.equals(lastValue);
-        if (hasUpdate) {
-            lastValues.put(url, newValue);
-        }
-        return hasUpdate;
+    public String getValue(String url) throws IOException {
+        return String.valueOf(HttpFetcher.fetch(url).length);
     }
 }
 

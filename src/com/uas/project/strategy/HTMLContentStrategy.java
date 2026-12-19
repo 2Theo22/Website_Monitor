@@ -1,18 +1,15 @@
 package com.uas.project.strategy;
 
+import java.io.IOException;
 
-class HTMLContentStrategy implements ComparisonStrategy{
-    public String getLastValue(String url){
-        return lastValues.getOrDefault(url, "<html>old</html>");
+public class HTMLContentStrategy implements ComparisonStrategy {
+    @Override
+    public String getName() {
+        return "HTML content";
     }
 
     @Override
-    public boolean checkForUpdate(String url, String lastValue){
-        String newValue = "<html>new</html>";
-        boolean hasUpdate = !newValue.equals(lastValue);
-        if (hasUpdate){
-            lastValues.put(url, newValue);
-        }
-        return hasUpdate;
-    }
-}
+    public String getValue(String url) throws IOException {
+        return HttpFetcher.sha256(HttpFetcher.fetch(url));
+
+

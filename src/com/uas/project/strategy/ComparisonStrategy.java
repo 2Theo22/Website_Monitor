@@ -1,9 +1,13 @@
-//Von: Theodor Adam
-//SWE-D SS2026 Sheet 6
 
 package com.uas.project.strategy;
 
-public interface ComparisonStrategy{
-    public String getLastValue(String url);
-    public boolean checkForUpdate(String url, String lastValue);
+import java.io.IOException;
+
+public interface ComparisonStrategy {
+    String getName();
+    String getValue(String url) throws IOException;
+
+    default boolean hasChanged(String oldValue, String newValue) {
+        return !oldValue.equals(newValue);
+    }
 }
