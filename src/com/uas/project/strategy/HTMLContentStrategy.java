@@ -11,5 +11,6 @@ public class HTMLContentStrategy implements ComparisonStrategy {
     @Override
     public String getValue(String url) throws IOException {
         return HttpFetcher.sha256(HttpFetcher.fetch(url));
-
+    }
+    }
 
